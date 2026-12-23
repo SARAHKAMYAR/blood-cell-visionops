@@ -44,9 +44,11 @@ flowchart LR
 ### Run the stack (Docker)
 
 ```bash
-cp .env.example .env          # optional: add GEMINI_API_KEY for LLM reports
+cp .env.example .env          # set POSTGRES_PASSWORD; optional: GEMINI_API_KEY for LLM reports
 docker compose up --build -d
 ```
+
+If you already have a database volume from an earlier version, it was created with the password `bloodcell`: either set `POSTGRES_PASSWORD=bloodcell`, or recreate it with `docker compose down -v` (this discards the local data).
 
 | Service | URL |
 |---|---|
